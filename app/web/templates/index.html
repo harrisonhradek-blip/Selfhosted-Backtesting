@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block title %}Backtesting{% endblock %}
+
+{% block main_class %}full{% endblock %}
+
+{% block content %}
+    <div class="trade-layout">
+        <aside class="trade-panel">
+            <h2>Trade</h2>
+            <button class="btn-buy">Buy</button>
+            <button class="btn-sell">Sell</button>
+        </aside>
+
+        <div id="chart-container">
+            <script src="https://widgets.dukascopy.com/embed/embed.js" async>
+            {
+                "type": "chart",
+                "theme": "light",
+                "lang": "en",
+                "params": {
+                    "instrument": "EUR/USD",
+                    "interval": "1H",
+                    "series": "CANDLES",
+                    "offer": "BID"
+                }
+            }
+            </script>
+        </div>
+    </div>
+{% endblock %}
