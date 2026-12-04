@@ -86,11 +86,36 @@ body {
     position: relative;
     display: flex;
     align-items: center;
-    min-height: 76px;
-    padding: 14px clamp(20px, 4vw, 56px);
+    min-height: 70px;
+    padding: 0 clamp(10px, 8vw, 120px);
     background: #fff;
     border-bottom: 1px solid #e8edf3;
     flex: 0 0 auto;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;     /* pushes the whole group to the right */
+}
+
+.topbar_button {
+    margin-left: 0;
+    padding: 10px 20px;
+    font: inherit;
+    font-weight: 400;
+    font-size: 15px;
+    color: #000000;
+    background: #ffffff;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 150ms ease;
+}
+
+.topbar_button:hover {
+    background: #e5e7eb;
 }
 
 .brand-placeholder {

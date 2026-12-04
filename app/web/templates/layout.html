@@ -10,16 +10,22 @@
 <body>
     <header class="topbar">
         <div class="brand-placeholder" aria-label="Logo">
-            <!-- Add your logo here. -->
+            <h2 class="brand-text">PLACEHOLDER</h2>
         </div>
 
-        <form class="search-form" role="search" action="{{ url_for('index') }}" method="get">
+        <form class="search-form" role="search" action="{{ url_for('pages.index') }}" method="get">
             <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8" />
                 <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
             </svg>
             <input class="search-input" type="search" name="q" placeholder="Search" aria-label="Search">
         </form>
+
+        <div class="topbar-actions">
+            <button class="topbar_button" type="button">Journal</button>
+            <button class="topbar_button" type="button">Reports</button>
+            <button class="topbar_button" type="button">Settings</button>
+        </div>
     </header>
 
     <main class="{% block main_class %}page{% endblock %}">
