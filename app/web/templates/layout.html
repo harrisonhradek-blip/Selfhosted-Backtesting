@@ -3,32 +3,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}Backtesting{% endblock %}</title>
+    <title>EUR/USD Candle Viewer</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
-    {% block head %}{% endblock %}
 </head>
 <body>
     <header class="topbar">
-        <div class="brand-placeholder" aria-label="Logo">
-            <h2 class="brand-text">PLACEHOLDER</h2>
-        </div>
-
-        <form class="search-form" role="search" action="{{ url_for('pages.index') }}" method="get">
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8" />
-                <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-            </svg>
-            <input class="search-input" type="search" name="q" placeholder="Search" aria-label="Search">
-        </form>
-
-        <div class="topbar-actions">
-            <button class="topbar_button" type="button">Journal</button>
-            <button class="topbar_button" type="button">Reports</button>
-            <button class="topbar_button" type="button">Settings</button>
-        </div>
+        <h1 class="app-title">EUR/USD Candle Viewer</h1>
     </header>
 
-    <main class="{% block main_class %}page{% endblock %}">
+    <main class="full">
         {% block content %}{% endblock %}
     </main>
 

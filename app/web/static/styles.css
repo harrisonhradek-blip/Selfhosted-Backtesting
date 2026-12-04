@@ -1,72 +1,3 @@
-﻿body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    height: 100dvh;
-}
-
-/* normal pages keep the centered, padded layout */
-main.page {
-    width: min(1200px, 100%);
-    margin: 0 auto;
-    padding: 32px clamp(20px, 4vw, 56px);
-}
-
-/* chart page: use all the space under the topbar */
-main.full {
-    flex: 1;
-    min-height: 0;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    position: relative;
-}
-
-/* fills <main> exactly; the panel and chart sit side by side inside it */
-.trade-layout {
-    position: absolute;
-    inset: 0;
-    display: flex;
-}
-
-.trade-panel {
-    flex: 0 0 280px;          /* panel width; change to taste */
-    padding: 16px;
-    overflow-y: auto;
-    background: #fff;
-    border-right: 1px solid #e8edf3;
-}
-
-#chart-container {
-    position: relative;
-    flex: 1;                  /* takes all remaining width */
-    min-width: 0;             /* lets it shrink instead of overflowing */
-}
-
-#chart-container > *,
-#chart-container iframe {
-    position: absolute;
-    inset: 0;
-    width: 100% !important;
-    height: 100% !important;
-    border: 0;
-}
-
-.btn-buy, .btn-sell {
-    width: 100%;
-    padding: 12px;
-    margin-top: 8px;
-    font: inherit;
-    font-weight: 600;
-    color: #fff;
-    border: 0;
-    border-radius: 8px;
-    cursor: pointer;
-}
-.btn-buy  { background: #16a34a; }
-.btn-sell { background: #dc2626; }
-
-/* General Styles */
 :root {
     color-scheme: light;
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -74,16 +5,20 @@ main.full {
     background: #f6f8fb;
 }
 
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
-    margin: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
     min-height: 100vh;
+    margin: 0;
     background: #f6f8fb;
 }
 
 .topbar {
-    position: relative;
     display: flex;
     align-items: center;
     min-height: 70px;
@@ -93,86 +28,116 @@ body {
     flex: 0 0 auto;
 }
 
-.topbar-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-left: auto;     /* pushes the whole group to the right */
+.app-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
 }
 
-.topbar_button {
-    margin-left: 0;
-    padding: 10px 20px;
-    font: inherit;
-    font-weight: 400;
-    font-size: 15px;
-    color: #000000;
-    background: #ffffff;
-    border: 0;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: background 150ms ease;
-}
-
-.topbar_button:hover {
-    background: #e5e7eb;
-}
-
-.brand-placeholder {
-    display: flex;
-    align-items: center;
-    width: 180px;
-    min-height: 40px;
-    flex: 0 0 180px;
-}
-
-.search-form {
-    position: absolute;
-    left: 50%;
-    display: flex;
-    align-items: center;
-    width: min(440px, calc(100% - 40px));
-    height: 44px;
-    padding: 0 16px;
-    transform: translateX(-50%);
-    background: #f4f6f9;
-    border: 1px solid #e5eaf0;
-    border-radius: 999px;
-    transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
-}
-
-.search-form:focus-within {
-    background: #fff;
-    border-color: #9aafd0;
-    box-shadow: 0 0 0 3px rgb(67 108 168 / 12%);
-}
-
-.search-icon {
-    width: 18px;
-    height: 18px;
-    flex: 0 0 auto;
-    color: #8792a3;
-}
-
-.search-input {
+main.full {
+    position: relative;
+    flex: 1;
     width: 100%;
-    height: 100%;
-    padding: 0 0 0 10px;
-    color: #172033;
-    font: inherit;
-    font-size: 14px;
-    background: transparent;
-    border: 0;
-    outline: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
 }
 
-.search-input::placeholder { color: #8b95a5; }
+.chart-layout {
+    position: absolute;
+    inset: 0;
+    display: flex;
+}
+
+.chart-controls-panel {
+    flex: 0 0 280px;
+    padding: 16px;
+    overflow-y: auto;
+    background: #fff;
+    border-right: 1px solid #e8edf3;
+}
+
+#chart-container {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+#chart-container > * {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    border: 0;
+}
+
+.chart-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.chart-controls label {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.chart-controls input,
+.chart-controls button {
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 10px;
+    font: inherit;
+    border: 1px solid #d7dee8;
+    border-radius: 6px;
+}
+
+.chart-controls button {
+    margin-top: 8px;
+    color: #fff;
+    background: #2563eb;
+    border-color: #2563eb;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.chart-controls button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.chart-note {
+    margin: 8px 0 0;
+    color: #596579;
+    font-size: 13px;
+}
+
+.chart-status {
+    min-height: 1.4em;
+    margin: 0;
+    color: #344054;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
 @media (max-width: 560px) {
-    .topbar { min-height: 68px; padding-inline: 16px; }
-    .brand-placeholder { width: 40px; flex-basis: 40px; }
-    .search-form { position: static; width: 100%; margin-left: 16px; transform: none; }
-    main.page { padding: 24px 16px; }
-    .trade-layout { flex-direction: column; }
-    .trade-panel  { flex: 0 0 auto; border-right: 0; border-bottom: 1px solid #e8edf3; }
-    #chart-container { min-height: 0; }
+    .topbar {
+        min-height: 68px;
+        padding-inline: 16px;
+    }
+
+    .chart-layout {
+        flex-direction: column;
+    }
+
+    .chart-controls-panel {
+        flex: 0 0 auto;
+        border-right: 0;
+        border-bottom: 1px solid #e8edf3;
+    }
+
+    #chart-container {
+        min-height: 0;
+    }
 }

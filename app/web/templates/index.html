@@ -1,5 +1,26 @@
 {% extends "layout.html" %}
 
-{% block title %}Backtesting{% endblock %}
+{% block content %}
+<div class="chart-layout">
+    <aside class="chart-controls-panel" aria-label="Chart controls">
+        <form id="chart-controls" class="chart-controls" novalidate>
+            <label for="start-date">Start date</label>
+            <input id="start-date" name="start" type="date">
 
+            <label for="end-date">End date</label>
+            <input id="end-date" name="end" type="date">
+
+            <button id="load-button" type="submit">Load</button>
+            <p class="chart-note">EUR/USD bid · UTC</p>
+            <p id="chart-status" class="chart-status" aria-live="polite"></p>
+        </form>
+    </aside>
+    <div id="chart-container" aria-label="EUR/USD candlestick chart"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/lightweight-charts.standalone.production.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chart.js') }}"></script>
+{% endblock %}
 
