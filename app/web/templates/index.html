@@ -11,6 +11,12 @@
             <input id="end-date" name="end" type="date">
 
             <button id="load-button" type="submit">Load</button>
+            <div class="playback-controls" aria-label="Candle playback controls">
+                <button id="play-button" type="button" disabled>Play</button>
+                <button id="step-button" type="button" disabled>Next candle</button>
+                <label for="playback-speed">Playback speed (ms)</label>
+                <input id="playback-speed" type="number" min="50" step="50" value="500">
+            </div>
             <p class="chart-note">EUR/USD bid · UTC</p>
             <p id="chart-status" class="chart-status" aria-live="polite"></p>
         </form>
