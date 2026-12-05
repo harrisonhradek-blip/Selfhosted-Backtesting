@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from flask import Blueprint, jsonify, request
 
 from app.data.store import load_candles, missing_months
+from app.data.fetch_dukascopy import download_range
 
 bp = Blueprint("api", __name__)
 MAX_CANDLES = 50_000
@@ -33,7 +34,16 @@ def candles():
 
     unavailable = missing_months(start, end)
     if unavailable:
-        return _error("data_unavailable", f"Missing data for months: {', '.join(unavailable)}.", 404)
+        try:
+            # Downloads are stored by calendar month; load_candles below trims
+            # the result to the exact start/end window selected in the page.
+            download_range(start, end)
+        except Exception as exc:
+            return _error("download_failed", f"Could not download candle data: {exc}", 502)
+
+        unavailable = missing_months(start, end)
+        if unavailable:
+            return _error("data_unavailable", f"Missing data for months: {', '.join(unavailable)}.", 404)
 
     result = load_candles(start, end)
     if len(result) > MAX_CANDLES:

@@ -38,6 +38,6 @@ Downloading requires internet access to Dukascopy. FX market closures, including
 python run.py
 ```
 
-Open <http://127.0.0.1:5000>. Select a start date and an end date, then click **Load**. The end date is exclusive. Responses are limited to 50,000 candles, roughly one to two months of 1-minute FX data; choose a shorter range if the API reports that the limit was exceeded. Requested months must have local Parquet files.
+Open <http://127.0.0.1:5000>. Select a start date and an end date, then click **Load**. The page sends a GET request for the selected range. If the required month files are missing, the server downloads them from Dukascopy before returning candles for the exact selected window. The end date is exclusive. Responses are limited to 50,000 candles, roughly one to two months of 1-minute FX data; choose a shorter range if the API reports that the limit was exceeded.
 
 The chart library is served from the app's local static files, so running the app does not require npm or a CDN.
