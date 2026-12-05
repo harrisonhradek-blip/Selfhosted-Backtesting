@@ -3,26 +3,58 @@
 {% block content %}
 <div class="chart-layout">
     <aside class="chart-controls-panel" aria-label="Chart controls">
-        <form id="chart-controls" class="chart-controls" novalidate>
-            <label for="start-date">Start date</label>
-            <input id="start-date" name="start" type="date">
-
-            <label for="end-date">End date</label>
-            <input id="end-date" name="end" type="date">
-
-            <button id="load-button" type="submit">Load</button>
-            <div class="playback-controls" aria-label="Candle playback controls">
-                <button id="play-button" type="button" disabled>Play</button>
-                <button id="step-button" type="button" disabled>Next candle</button>
-                <label for="playback-speed">Playback speed (ms)</label>
-                <input id="playback-speed" type="number" min="50" step="50" value="500">
+        <form id="order-form" class="order-form">
+            <h2>Order</h2>
+            <div class="order-side" role="group" aria-label="Order side">
+                <button type="button" class="side-button buy" data-side="buy" aria-pressed="false">Buy</button>
+                <button type="button" class="side-button sell" data-side="sell" aria-pressed="false">Sell</button>
             </div>
-            <p class="chart-note">EUR/USD bid · UTC</p>
-            <p id="chart-status" class="chart-status" aria-live="polite"></p>
+            <label for="order-units">Units</label>
+            <input id="order-units" type="number" min="1" step="1" value="1" required>
+            <div class="order-metrics" aria-live="polite">
+                <p>Trade value <strong id="metric-value">$0.00</strong></p>
+                <p>Account value <strong id="metric-percent">0.00%</strong></p>
+                <p>After trade <strong id="metric-leftover">$0.00</strong></p>
+            </div>
+            <fieldset class="risk-fields"><legend>Stop loss / Take profit</legend>
+                <label for="take-profit">Take profit (optional)</label><input id="take-profit" type="number" min="0" step="0.00001" placeholder="Price">
+                <label for="stop-loss">Stop loss (optional)</label><input id="stop-loss" type="number" min="0" step="0.00001" placeholder="Price">
+            </fieldset>
+            <button id="submit-order" type="submit" disabled><span id="submit-label">Buy</span><small><span id="submit-units">1</span> units · <span id="submit-pair">EUR/USD</span></small></button>
+            <p id="order-status" class="chart-status" aria-live="polite">Load candles and select Buy or Sell.</p>
         </form>
     </aside>
-    <div id="chart-container" aria-label="EUR/USD candlestick chart"></div>
+    <div class="chart-stage">
+        <div id="chart-container" aria-label="EUR/USD candlestick chart"></div>
+        <div class="limit-entry"><button id="limit-add" type="button" aria-label="Create limit order">+</button><div id="limit-menu" hidden><button type="button" data-limit-side="buy">Buy limit</button><button type="button" data-limit-side="sell">Sell limit</button></div></div>
+        <form id="chart-controls" class="chart-start-card" novalidate>
+            <h2 id="start-card-title">Get started</h2>
+            <p class="start-card-copy">Choose a date range to load EUR/USD candles.</p>
+            <label for="start-date">Start date</label>
+            <input id="start-date" name="start" type="date">
+            <label for="end-date">End date</label>
+            <input id="end-date" name="end" type="date">
+            <button id="load-button" type="submit">Confirm</button>
+            <p id="chart-status" class="chart-status" aria-live="polite"></p>
+        </form>
+        <div id="playback-controls" class="playback-float" aria-label="Candle playback controls" hidden>
+            <div class="playback-drag-handle" title="Drag playback controls" aria-label="Drag playback controls"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <button id="play-button" class="playback-icon-button" type="button" disabled aria-label="Play candles" title="Play candles"><svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg><svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+            <button id="step-button" class="playback-icon-button" type="button" disabled aria-label="Next candle" title="Next candle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5v13l10-6.5zM17 5h2v14h-2z"/></svg></button>
+            <label class="speed-control" for="playback-speed"><span>ms</span><input id="playback-speed" type="number" min="50" step="50" value="500" aria-label="Playback speed in milliseconds"></label>
+        </div>
+    </div>
 </div>
+<section class="trading-panel" aria-label="Account and market order">
+    <div class="account-summary">
+        <h2>Account</h2>
+        <p>Balance <strong id="account-balance">$100,000.00</strong></p>
+        <p>Equity <strong id="account-equity">$100,000.00</strong></p>
+        <p>Open positions <strong id="position-summary">None</strong></p>
+    </div>
+    <div class="positions-section"><div class="account-tabs"><button type="button" class="account-tab is-active" data-view="positions">Positions</button><button type="button" class="account-tab" data-view="orders">Orders</button></div><div id="positions-list" class="positions-list"><p class="empty-positions">No open positions</p></div></div>
+</section>
+<div id="order-toast" class="order-toast" role="status" aria-live="polite"><strong>Order placed</strong><span id="order-toast-details"></span></div>
 {% endblock %}
 
 {% block scripts %}

@@ -2,6 +2,8 @@
 
 A small, self-hosted Flask app for downloading EUR/USD 1-minute bid candles from Dukascopy, storing them as local Parquet files, and viewing a date range as a candlestick chart.
 
+![Preview of what it looks like](docs/preview.png)
+
 ## Requirements
 
 Python is the only development/runtime requirement. The chart library is included locally; Node.js and a CDN are not used.
